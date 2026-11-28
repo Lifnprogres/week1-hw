@@ -1,0 +1,150 @@
+B3 HTTP server: GET /
+HTTP 200
+Home page
+
+B3 HTTP server: GET /about
+HTTP 200
+About page
+
+B3 HTTP server: GET /missing
+HTTP 404
+Page not found
+
+B3 HTTP server terminal:
+Server listening on http://localhost:3020
+Request received: GET /
+Request received: GET /about
+Request received: GET /missing
+
+D/E/F final: GET /
+HTTP 200
+Welcome to Web Development II
+
+D/E/F final: GET /about
+HTTP 200
+This server was built by Justin Saldana for Web Development II, Week 1.
+
+D/E/F final: GET /week/1
+HTTP 200
+Week 1 covered Node.js, npm, Express, routes, requests, and debugging.
+
+D/E/F final: GET /time
+HTTP 200
+8:38:29 AM
+
+D/E/F final: GET /time
+HTTP 200
+8:38:31 AM
+
+D/E/F final: GET /time
+HTTP 200
+8:38:33 AM
+
+D/E/F final: GET /nope
+HTTP 404
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot GET /nope</pre>
+</body>
+</html>
+
+
+D/E/F final: GET /search?q=node+rocks
+HTTP 200
+You searched for: node rocks
+
+D/E/F final: GET /search
+HTTP 200
+You searched for: nothing
+
+D/E/F final: GET /signup
+HTTP 200
+<form method="POST" action="/signup">
+  <label>Name: <input type="text" name="name"></label>
+  <label>Email: <input type="email" name="email"></label>
+  <button type="submit">Sign up</button>
+</form>
+
+D/E/F final: POST /signup
+HTTP 200
+Thanks for signing up, Justin!
+
+D/E/F final: GET /parse?data=notjson
+HTTP 400
+Invalid JSON: Unexpected token 'o', "notjson" is not valid JSON
+
+D/E/F final: GET /parse?data=%7B%22a%22%3A1%7D
+HTTP 200
+Parsed OK: {"a":1}
+
+D/E/F final terminal:
+Server listening on http://localhost:3020
+{ name: 'Justin', email: 'me@example.com' }
+Raw data: notjson
+Raw data: {"a":1}
+
+E4 broken middleware: POST /signup
+HTTP 500
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>TypeError: Cannot read properties of undefined (reading &#39;name&#39;)<br> &nbsp; &nbsp;at F:\Downloads\Justin-Saldana-Week1\week1-hw\.audit-temp.js:21:49<br> &nbsp; &nbsp;at Layer.handleRequest (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\lib\layer.js:169:33)<br> &nbsp; &nbsp;at next (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\lib\route.js:163:13)<br> &nbsp; &nbsp;at Route.dispatch (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\lib\route.js:123:3)<br> &nbsp; &nbsp;at handle (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\index.js:449:11)<br> &nbsp; &nbsp;at Layer.handleRequest (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\lib\layer.js:169:33)<br> &nbsp; &nbsp;at F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\index.js:309:15<br> &nbsp; &nbsp;at processParams (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\index.js:619:12)<br> &nbsp; &nbsp;at next (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\index.js:305:5)<br> &nbsp; &nbsp;at router.handle (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\index.js:187:3)</pre>
+</body>
+</html>
+
+
+E4 broken middleware terminal:
+Server listening on http://localhost:3020
+undefined
+
+F4a unhandled parse: GET /parse?data=notjson
+HTTP 500
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>SyntaxError: Unexpected token &#39;o&#39;, &quot;notjson&quot; is not valid JSON<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at F:\Downloads\Justin-Saldana-Week1\week1-hw\.audit-temp.js:24:21<br> &nbsp; &nbsp;at Layer.handleRequest (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\lib\layer.js:169:33)<br> &nbsp; &nbsp;at next (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\lib\route.js:163:13)<br> &nbsp; &nbsp;at Route.dispatch (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\lib\route.js:123:3)<br> &nbsp; &nbsp;at handle (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\index.js:449:11)<br> &nbsp; &nbsp;at Layer.handleRequest (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\lib\layer.js:169:33)<br> &nbsp; &nbsp;at F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\index.js:309:15<br> &nbsp; &nbsp;at processParams (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\index.js:619:12)<br> &nbsp; &nbsp;at next (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\index.js:305:5)</pre>
+</body>
+</html>
+
+
+F4a unhandled parse terminal:
+Server listening on http://localhost:3020
+
+F4b flashlight: GET /parse?data=notjson
+HTTP 500
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>SyntaxError: Unexpected token &#39;o&#39;, &quot;notjson&quot; is not valid JSON<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at F:\Downloads\Justin-Saldana-Week1\week1-hw\.audit-temp.js:25:21<br> &nbsp; &nbsp;at Layer.handleRequest (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\lib\layer.js:169:33)<br> &nbsp; &nbsp;at next (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\lib\route.js:163:13)<br> &nbsp; &nbsp;at Route.dispatch (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\lib\route.js:123:3)<br> &nbsp; &nbsp;at handle (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\index.js:449:11)<br> &nbsp; &nbsp;at Layer.handleRequest (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\lib\layer.js:169:33)<br> &nbsp; &nbsp;at F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\index.js:309:15<br> &nbsp; &nbsp;at processParams (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\index.js:619:12)<br> &nbsp; &nbsp;at next (F:\Downloads\Justin-Saldana-Week1\week1-hw\node_modules\router\index.js:305:5)</pre>
+</body>
+</html>
+
+
+F4b flashlight terminal:
+Server listening on http://localhost:3020
+Raw data: notjson
+
+Restored form: POST /signup
+HTTP 200
+Thanks for signing up, Justin!
+
+Restored form terminal:
+Server listening on http://localhost:3020
+{ name: 'Justin', email: 'me@example.com' }
